@@ -1,0 +1,176 @@
+<?php 
+include '../config/constants.php';
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin-login.css">
+    <title>Login</title>
+    /* General styling */
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Login container styling */
+.login-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: center;
+}
+
+/* Heading styling */
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Form and input fields */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+}
+
+input[type="email"], input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 10px;
+    transition: border-color 0.3s;
+}
+
+input[type="email"]:focus, input[type="password"]:focus {
+    border-color: #0056b3;
+    outline: none;
+}
+
+/* Button styling */
+button {
+    padding: 10px;
+    background-color: #0056b3;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #004080;
+}
+
+/* Error and success messages */
+.error {
+    color: #ff4d4d;
+    background-color: #ffe6e6;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.success {
+    color: #4CAF50;
+    background-color: #d4edda;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Adjustments for small screen sizes */
+@media (max-width: 480px) {
+    .login-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input[type="email"], input[type="password"], button {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+    <DIV class="login">
+<h1>Admin Login</h1>
+<br><br>
+<?php
+if(isset($_SESSION['login'])){
+    echo $_SESSION['login'];
+    unset( $_SESSION['login']);
+}
+if(isset($_SESSION['no-login-message'])){
+    echo $_SESSION['no-login-message'];
+    unset( $_SESSION['no-login-message']); 
+}
+?>
+<br><br>
+<form action="" method="POST">
+<label for="username">Username: </label>
+<input type="text" name="username" placeholder="Enter Username"><br>
+<label for="password">Password:</label>
+<input type="password" name="password" placeholder="password">
+<br>
+<input type="submit"  name="submit" value="Login" class="btn-secondary">
+</form>
+    </DIV>
+    
+</body>
+</html>
+<?php 
+if(isset($_POST['submit'])){
+$Username = $_POST['username'];
+$password = md5($_POST['password']);
+//sql 
+$sql = "SELECT * FROM admin WHERE username= '$Username' AND password= '$password'";
+//execute
+$res= mysqli_query($conn,$sql);
+// where the user  exist or not
+$count = mysqli_num_rows($res);
+if($count==1){
+//user avaliable
+$_SESSION['login']="<div class ='success'>Login successfully.</div>";
+$_SESSION['user']= $Username;
+
+header('Location:'.SITEURL.'admin/index.php');
+exit();
+}
+else{
+    $_SESSION['login']="<div class ='error text-center'>User name and password not match.</div>";
+    header ('Location:'.SITEURL.'admin/login.php');
+}
+}
+?> 

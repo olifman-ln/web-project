@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inbox / Notifications</title>
+  <link rel="stylesheet" href="inbox.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #2c74b3;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    .notification {
+      display: flex;
+      align-items: flex-start;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      transition: background-color 0.2s ease;
+    }
+
+    .notification.unread {
+      background-color: #eef6ff;
+    }
+
+    .notification:hover {
+      background-color: #f7fafd;
+    }
+
+    .icon {
+      margin-right: 15px;
+      font-size: 1.5rem;
+      color: #2c74b3;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .title {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .message {
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .timestamp {
+      font-size: 0.85rem;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 15px;
+        margin: 20px;
+      }
+
+      .notification {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .icon {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Inbox / Notifications</header>
+
+  <div class="container">
+
+    <div class="notification unread">
+      <div class="icon">📬</div>
+      <div class="content">
+        <div class="title">New Booking Request</div>
+        <div class="message">You received a booking request for your house in Bole.</div>
+        <div class="timestamp">5 minutes ago</div>
+      </div>
+    </div>
+
+    <div class="notification">
+      <div class="icon">✅</div>
+      <div class="content">
+        <div class="title">Booking Confirmed</div>
+        <div class="message">Tenant has confirmed the booking for your house in CMC.</div>
+        <div class="timestamp">2 hours ago</div>
+      </div>
+    </div>
+
+    <div class="notification unread">
+      <div class="icon">💬</div>
+      <div class="content">
+        <div class="title">New Message</div>
+        <div class="message">You have a new message from tenant Melat T.</div>
+        <div class="timestamp">Today at 9:42 AM</div>
+      </div>
+    </div>
+
+    <div class="notification">
+      <div class="icon">🔔</div>
+      <div class="content">
+        <div class="title">System Update</div>
+        <div class="message">We've improved performance and added new features.</div>
+        <div class="timestamp">Yesterday</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    width: 100%;
+    background-color: #f4f4f9;
+    padding: 15px 30px;
+    box-sizing: border-box;
+}
+.nav-links{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  
+}
+.left-link {
+    margin-right: auto;
+  }
+  .right-link {
+    margin-left: auto;
+  }
+  .btn-login,
+.btn-signup {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #3498db;
+  transition: background-color 0.3s ease;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo h1 {
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* Authentication Form Styles */
+.auth-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background-color: #ecf0f1;
+    padding: 50px 20px;
+}
+
+.form-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.auth-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-content input {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 1em;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.auth-content input:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+.auth-content button {
+    padding: 15px;
+    font-size: 1.1em;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.auth-content button:hover {
+    background-color: #c0392b;
+}
+
+.auth-content p {
+    text-align: center;
+}
+
+.auth-content a {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.auth-content a:hover {
+    text-decoration: underline;
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #2980b9;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    background-color: #f4f4f9;
+    padding: 20px;
+    color: white;
+}
+
+header .nav-links {
+    display: flex;
+    justify-content: flex-end;
+}
+
+header .nav-links .btn-login, .btn-signup {
+    text-decoration: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    background-color: #2980b9;
+    font-weight: bold;
+}
+
+header .nav-links .btn-login:hover, .btn-signup:hover {
+    background-color: #1c4d7c;
+}
+
+/* Form Container */
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 1em;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2980b9;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c0392b;
+}
+
+p {
+    text-align: center;
+}
+
+a {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}

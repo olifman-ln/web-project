@@ -1,0 +1,40 @@
+/* Existing CSS from previous examples */
+
+/* Specific styles for the house details page */
+.house-detail-container {
+    margin: 20px auto;
+    max-width: 1200px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.house-details h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.house-details img {
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    margin: 20px 0;
+}
+
+.house-details p {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.house-details .btn-book {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.house-details .btn-book:hover {
+    background-color: #45a049;
+}

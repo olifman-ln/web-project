@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options - Rental System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+   <style>
+     body {
+        background-color: white; /* light blue background from image */
+    }
+    .payment-method {
+        border: 2px solid #dee2e6;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-color: #ffffff;
+    }
+    .payment-method:hover {
+        border-color: #5ba4e5; /* hover color from image */
+        background-color: #eaf3fb;
+    }
+    .payment-method.active {
+        border-color: #5ba4e5;
+        background-color: #d8e9f8;
+    }
+    .payment-logo {
+        height: 30px;
+        margin-right: 1rem;
+    }
+    .form-control {
+        font-size: 18px;
+        border-radius: 8px;
+    }
+    button, .btn {
+        font-size: 18px;
+        margin-top: 20px;
+        border: 1px solid #5ba4e5;
+        padding: 0.7rem 1.5rem;
+        background-color: #5ba4e5;
+        color: white;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+        background-color: #3d8edb;
+        color: white;
+    }
+    .card {
+        border: none;
+        border-radius: 12px;
+    }
+    .card-body {
+        background-color: #ffffff;
+    }
+    .alert-success {
+        background-color: #d6f0ff;
+        color: #155a8a;
+        border: none;
+    }
+    .mb-4{
+        color:black;
+    }
+    .mb-0{
+        color:black;
+    }
+    h2, h4, .fw-bold {
+        color: #225e9e; /* dark blue from image */
+    }
+    .text-end {
+        font-size: 18px;
+    }
+
+    /* Responsive Enhancements */
+    @media (max-width: 768px) {
+        .form-control {
+            font-size: 16px;
+        }
+        button, .btn {
+            font-size: 16px;
+            padding: 0.5rem 1rem;
+        }
+        h2 {
+            font-size: 24px;
+        }
+        h4 {
+            font-size: 20px;
+        }
+    }
+</style>
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <main class="container py-5">
+        <div class="row g-5">
+            <!-- Payment Methods -->
+            <div class="col-lg-8">
+                <h2 class="mb-4">Select Payment Method</h2>
+                
+                <!-- Telebirr Payment Method -->
+                <div class="payment-method" data-method="telebirr">
+                <div class="payment">
+                <h4 class="mb-0">Telebirr (Mobile Money)</h4>
+                </div>
+                <div class="mt-3">
+                <input type="tel" class="form-control" id="telebirrPhone" placeholder="Enter Phone Number" required>
+                    </div>
+                </div>
+
+                <!-- CBE Bank Payment Method -->
+                <div class="payment-method" data-method="cbe">
+                <div class="payment">
+                <h4 class="mb-0">CBE (Bank Transfer)</h4>
+                </div>
+                <div class="row g-3">
+                <div class="col-md-6">
+                <input type="text" class="form-control" id="cbeAccountNumber" placeholder="Account Number" required>
+                </div>
+                <div class="col-md-6">
+                <input type="text" class="form-control" id="cbeAccountHolder" placeholder="Account Holder Name" required>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Awash Bank Payment Method -->
+                <div class="payment-method" data-method="awash">
+                    <div class="payment">
+                        
+                        <h4 class="mb-0">Awash Bank (Bank Transfer)</h4>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="awashAccountNumber" placeholder="Account Number" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="awashAccountHolder" placeholder="Account Holder Name" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h4 class="mb-4">Order Summary</h4>
+                        <dl class="row">
+                            <dt class="col-6">Monthly Rent:</dt>
+                            <dd class="col-6 text-end">ETB 15,000</dd>
+                            <dt class="col-6">Duration:</dt>
+                            <dd class="col-6 text-end">3 months</dd>
+                            <dt class="col-6">Service Fee:</dt>
+                            <dd class="col-6 text-end">ETB 1,500</dd>
+                            <hr class="my-2">
+                            <dt class="col-6 fw-bold">Total:</dt>
+                            <dd class="amount">ETB 16,500</dd>
+                        </dl>
+                        <div class="alert alert-success small">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            Secured with 256-bit SSL encryption
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

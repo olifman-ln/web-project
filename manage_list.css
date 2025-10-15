@@ -1,0 +1,216 @@
+/* General reset and base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #eaf4fd;
+    color: #333;
+    line-height: 1.5;
+  }
+  
+  /* Header */
+  .header {
+    background-color: #3177c2;
+    padding: 20px 0;
+    text-align: center;
+    color: white;
+  }
+  
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  /* Main Content */
+  .main {
+    padding: 30px 5%;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  h2 {
+    color: #2b5d9f;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+  }
+  
+  .sub-text {
+    text-align: center;
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+  
+  /* Add Button */
+  .button-container {
+    text-align: right;
+    margin-bottom: 20px;
+  }
+  
+  .add-listing-btn {
+    background-color: #2f7ad5;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .add-listing-btn a{
+    color:white;
+  }
+  
+  .add-listing-btn:hover {
+    background-color: #2464b5;
+  }
+  
+  /* Table Container */
+  .listings-table-container {
+    overflow-x: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  /* Table Styling */
+  .listings-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+  }
+  
+  .listings-table th, .listings-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+  }
+  
+  /* Table Header */
+  .listings-table thead {
+    background-color: #f0f7ff;
+  }
+  
+  .status {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  
+  .status.active {
+    background-color: #d2f4dc;
+    color: #2d9252;
+  }
+  
+  .status.pending {
+    background-color: #fff4c2;
+    color: #c29700;
+  }
+  
+  /* Action Buttons */
+  .btn {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn.view {
+    background-color: #17a2b8;
+    color: white;
+  }
+  
+  .btn.edit {
+    background-color: #ffc107;
+    color: black;
+  }
+  
+  .btn.delete {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  .btn:hover {
+    opacity: 0.9;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .main {
+      padding: 30px 3%;
+    }
+  
+    .add-listing-btn {
+      font-size: 14px;
+      padding: 8px 16px;
+    }
+  
+    .btn {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+  
+    .listings-table th, .listings-table td {
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .header h1 {
+      font-size: 1.5rem;
+    }
+  
+    h2 {
+      font-size: 1.4rem;
+    }
+  
+    .sub-text {
+      font-size: 0.95rem;
+    }
+  
+    .button-container {
+      text-align: center;
+    }
+  
+    .add-listing-btn {
+      width: 100%;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+  
+    .listings-table-container {
+      padding: 10px;
+    }
+  
+    .listings-table {
+      font-size: 0.85rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .btn {
+      display: block;
+      margin: 5px 0;
+      width: 100%;
+    }
+  
+    .listings-table th, .listings-table td {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+  
+    .listings-table-container {
+      padding: 8px;
+    }
+  }
+  

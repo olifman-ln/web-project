@@ -1,0 +1,230 @@
+.center-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    gap: 30px;
+  }
+  .center-nav .nav-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .center-nav .nav-link:hover {
+    background-color: #e3f2fd;
+    color: #007acc;
+    box-shadow: 0 3px 8px rgba(0, 122, 204, 0.1);
+  }
+  .center-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background-color: #007acc;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+  }
+  .center-nav .nav-link:hover::after {
+    width: 100%;
+  }
+
+#house-details {
+padding: 2rem;
+animation: fadeIn 0.3s ease;
+}
+
+.details-header {
+display: flex;
+align-items: center;
+gap: 2rem;
+margin-bottom: 2rem;
+}
+
+.back-btn {
+background: var(--primary);
+color: white;
+padding: 0.75rem 1.5rem;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.back-btn:hover {
+background: var(--primary-hover);
+transform: translateY(-1px);
+}
+
+.gallery-container {
+margin-bottom: 2rem;
+border-radius: var(--radius);
+overflow: hidden;
+}
+
+.main-gallery {
+height: 400px;
+background: var(--neutral-200);
+}
+
+.main-gallery img {
+width: 70%;
+height: 70%;
+object-fit: cover;
+}
+
+.thumbnail-strip {
+display: flex;
+gap: 1rem;
+padding: 1rem;
+background: white;
+overflow-x: auto;
+}
+
+.thumbnail {
+width: 100px;
+height: 75px;
+border-radius: 8px;
+cursor: pointer;
+opacity: 0.7;
+transition: var(--transition);
+border: 2px solid transparent;
+}
+
+.thumbnail.active {
+opacity: 1;
+border-color: var(--primary);
+}
+
+.property-details {
+background: white;
+padding: 2rem;
+border-radius: var(--radius);
+box-shadow: var(--shadow-sm);
+}
+
+.price-section {
+display: block;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 2rem;
+padding:20px;
+}
+
+.price {
+font-size: 1rem;
+color: var(--primary);
+font-weight: 700;
+padding-bottom:30px;
+}
+
+.security-deposit {
+color: var(--neutral-500);
+font-size: 0.9rem;
+}
+
+.features-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 1.5rem;
+margin: 2rem 0;
+}
+
+.feature-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1.5rem;
+background: var(--neutral-100);
+border-radius: var(--radius);
+}
+
+.feature-item i {
+font-size: 1.5rem;
+color: var(--primary);
+}
+
+.feature-value {
+display: inline;
+font-size: 20px;
+font-weight: 700;
+}
+
+.feature-label {
+color: var(--neutral-500);
+font-size: 20px;
+}
+
+.amenities-section {
+margin: 2rem 0;
+}
+.description-section{
+  font-size:20px;
+}
+
+.amenities-list {
+columns: 2;
+margin: 1.5rem 0;
+font-size:20px;
+}
+
+.amenities-list li {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+margin-bottom: 1rem;
+padding: 0.5rem;
+background: var(--neutral-100);
+border-radius: 8px;
+}
+
+.action-buttons {
+display: flex;
+padding:30px;
+width:80%;
+padding: 10px 20px;
+margin: 0 10px;
+border-radius:8px;
+border-width:50px;
+gap: 1rem;
+margin: 4rem;
+}
+.fav h1{
+  border-radius:5px;
+  font-size:5px;
+}
+.book h1{
+  border-radius:5px;
+  font-size:5px;
+}
+
+
+@media (max-width: 768px) {
+.main-gallery {
+height: 300px;
+}
+
+.price-section {
+flex-direction: column;
+align-items: flex-start;
+gap: 1rem;
+}
+
+.amenities-list {
+columns: 1;
+}
+
+.action-buttons {
+flex-direction: column;
+}
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}

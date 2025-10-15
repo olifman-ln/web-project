@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Listings - Owner Dashboard</title>
+  <link rel="stylesheet" href="manage_list.css">
+ </head>
+<body>
+  <header class="header">
+    <h1>House Owner Dashboard</h1>
+  </header>
+
+  <section class="main">
+    <h2>Manage Your Listings</h2>
+    <p class="sub-text">Edit, delete, or track status of your posted houses.</p>
+
+    <div class="button-container">
+      <button class="add-listing-btn"><a href="add.html">+ Add New Listing</a></button>
+    </div>
+
+    <div class="listings-table-container">
+      <table class="listings-table">
+        <thead>
+          <tr>
+            <th>num</th>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Luxury Condo</td>
+            <td>Addis Ababa</td>
+            <td>7,500 ETB</td>
+            <td><span class="status active">Active</span></td>
+            <td>
+              <button class="btn view">View</button>
+              <button class="btn edit">Edit</button>
+              <button class="btn delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Peaceful Villa</td>
+            <td>Adama</td>
+            <td>9,000 ETB</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <button class="btn view">View</button>
+              <button class="btn edit">Edit</button>
+              <button class="btn delete">Delete</button>
+            </td>
+          </tr>
+          <!-- More rows dynamically via PHP or JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script>
+    // Wait for DOM to load
+    document.addEventListener("DOMContentLoaded", function () {
+        // 1. Handle delete confirmation
+   const deleteButtons = document.querySelectorAll(".btn.delete");
+    
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function (e) {
+            const confirmed = confirm("Are you sure you want to delete this listing?");
+            if (!confirmed) {
+            e.preventDefault(); // Stop action if user cancels
+             } else {
+                    // Here you could call an API or redirect
+            console.log("Deleted listing with ID:", this.dataset.listingId);
+                }
+            });
+        });
+    
+        // 2. Highlight statuses (optional enhancement if added dynamically)
+        const statusCells = document.querySelectorAll(".status");
+    
+        statusCells.forEach(cell => {
+        const statusText = cell.innerText.trim().toLowerCase();
+        if (statusText === "active") {
+         cell.classList.add("active");
+          } else if (statusText === "pending") {
+           cell.classList.add("pending");
+            }
+        });
+    
+        // 3. Optional: Filter/Search functionality (simple text search)
+        const searchInput = document.getElementById("searchListings");
+        if (searchInput) {
+        searchInput.addEventListener("input", function () {
+        const filter = searchInput.value.toLowerCase();
+        const rows = document.querySelectorAll(".listings-table tbody tr");
+        rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        if (text.includes(filter)) {
+        row.style.display = "";
+        } else {
+        row.style.display = "none";
+                    }
+                });
+            });
+        }
+    
+        // 4. Add Listing Button - redirect (placeholder)
+        const addBtn = document.querySelector(".add-listing-btn");
+        if (addBtn) {
+            addBtn.addEventListener("click", function () {
+                // Redirect or open modal for adding new listing
+                window.location.href = "add-house-listing.html"; // Change as needed
+            });
+        }
+    });
+    </script>
+    
+</body>
+</html>

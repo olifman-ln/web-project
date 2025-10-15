@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History - Rental System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+    :root {
+        --primary: #2d3436;
+        --secondary: #636e72;
+        --success: #00b894;
+        --warning: #fdcb6e;
+        --danger: #d63031;
+        --shadow: 0 3px 6px rgba(0,0,0,0.16);
+        --radius: 12px;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--primary);
+        line-height: 1.6;
+      }
+      .booking-history-container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+      .booking-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        align-items: center;
+      }
+      
+      .search-filter-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        max-width: 500px;
+      }
+      .table-light{
+        font-size:25px;
+      }
+      
+   .booking-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 0.75rem;
+      }
+      .mb-0{
+        font-size:23px;
+      }
+      
+      .booking-table thead {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 2;
+      }
+      
+      .booking-table th {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.875rem;
+        padding: 1.25rem;
+        background: #f8f9fa;
+      }
+      badge status-badge bg-warning text-dark
+      .booking-table-row {
+        transition: var(--transition);
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .booking{
+        font-size:15px;
+      }
+      
+      .booking-table-row:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .status-badge.pending {
+        background: rgba(253, 203, 110, 0.15);
+        color: #b58a00;
+      }
+      .status-badge.confirmed {
+        background: rgba(0, 184, 148, 0.15);
+        color: var(--success);
+      }
+      .mobile-booking-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "header image"
+          "dates dates"
+          "status status"
+          "actions actions";
+        gap: 1rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+      
+      .mobile-booking-card:hover {
+        transform: translateY(-3px);
+      }
+      
+      @media (max-width: 768px) {
+        .mobile-booking-card {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "image"
+            "header"
+            "dates"
+            "status"
+            "actions";
+        }
+      }
+     @keyframes skeleton-loading {
+        0% { background-position: 100% 50% }
+        100% { background-position: 0 50% }
+      }
+       .skeleton {
+        background: linear-gradient(
+          90deg,
+          rgba(240, 240, 240, 0.8) 25%,
+          rgba(230, 230, 230, 0.9) 50%,
+          rgba(240, 240, 240, 0.8) 75%
+        );
+        background-size: 400% 100%;
+        animation: skeleton-loading 1.5s infinite;
+      }
+      .pagination {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 2.5rem;
+      }
+      
+      .page-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+      
+      .page-item.active {
+        background: var(--primary);
+        color: white;
+      }
+      
+      .page-item:not(.active):hover {
+        background: #f8f9fa;
+      }
+      @media (min-width: 768px) {
+        .table-responsive::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+      
+        .table-responsive::-webkit-scrollbar-track {
+          background: #f1f1f1;
+        }
+      
+        .table-responsive::-webkit-scrollbar-thumb {
+          background: #888;
+          border-radius: 4px;
+        }
+      }
+      @media print {
+        .booking-header,
+        .pagination,
+        .actions-column {
+          display: none !important;
+        }
+      .booking-table {
+          border: 1px solid #ddd;
+        }
+      .booking-table-row {
+          box-shadow: none;
+          page-break-inside: avoid;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .booking-table-row,
+        .mobile-booking-card {
+          transition: none;
+        }
+      }
+       .text-ellipsis {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      
+      .shadow-hover {
+        transition: box-shadow 0.3s ease;
+      }
+      
+      .shadow-hover:hover {
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+    </style>
+</head>
+<body>
+    <main class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="booking"></i>Booking History</h1>
+            <div class="d-flex gap-2">
+                <input type="text" class="form-control" placeholder="Search bookings..." style="max-width: 200px;">
+                <select class="form-select" style="max-width: 150px;">
+                    <option>All Statuses</option>
+                    <option>Pending</option>
+                    <option>Confirmed</option>
+                    <option>Rejected</option>
+                </select>
+            </div>
+        </div>
+<div class="d-none d-md-block">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Property</th>
+                            <th>Dates</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="booking-card">
+                            <td>
+                              <div class="d-flex align-items-center">
+                              <img src="image/house1.jpeg" alt="Property" 
+                               class="rounded me-3" style="width: 80px; height: 60px;">
+                                    <div>
+                                <h6 class="mb-0">Modern Bole Apartment</h6>
+                                <small class="text-muted">3 bedrooms</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                15 Sep 2023<br>
+                                <span class="text-muted">to</span><br>
+                                15 Dec 2023
+                            </td>
+                            <td>
+                                <span class="badge status-badge bg-warning text-dark">Pending</span>
+                            </td>
+                            <td>
+                                ETB 45,000
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-times me-1"></i>Cancel
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="booking-card">
+                            <td>
+                              <div class="d-flex align-items-center">
+                              <img src="image/house7.jpg" alt="Property" 
+                               class="rounded me-3" style="width: 80px; height: 60px;">
+                              <div>
+                              <h6 class="mb-0">City Center Studio</h6>
+                              <small class="text-muted">1 bedroom</small>
+                                </div>
+                                </div>
+                            </td>
+                            <td>
+                                01 Aug 2023<br>
+                                <span class="text-muted">to</span><br>
+                                01 Nov 2023
+                            </td>
+                            <td>
+                                <span class="badge status-badge bg-success">Confirmed</span>
+                            </td>
+                            <td>
+                                ETB 27,000
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-receipt me-1"></i>Receipt
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="d-block d-md-none">
+            <div class="card mb-3 booking-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                          <h5 class="card-title">Modern Bole Apartment</h5>
+                          <p class="text-muted mb-1">3 bedrooms</p>
+                          <span class="badge status-badge bg-warning text-dark">Pending</span>
+                        </div>
+                        <img src="image/house5.jpg" alt="Property" 
+                        class="rounded" style="width: 80px; height: 60px;">
+                    </div>
+                    
+                    <div class="row">
+                    <div class="col-6">
+                    <small class="text-muted">Start Date</small>
+                    <p class="mb-0">15 Sep 2023</p>
+                        </div>
+                        <div class="col-6">
+                        <small class="text-muted">End Date</small>
+                        <p class="mb-0">15 Dec 2023</p>
+                        </div>
+                    </div>
+                  <hr class="my-3">
+                <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                <small class="text-muted">Total</small>
+                <h5 class="mb-0">ETB 45,000</h5>
+                        </div>
+                <button class="btn btn-sm btn-outline-danger">
+                <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+           </div>
+           <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+             <a class="page-link" href="#" tabindex="-1">Previous</a>
+                </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+             <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
